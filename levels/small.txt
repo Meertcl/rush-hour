@@ -1,0 +1,8 @@
+# small test level, both exits on the same board
+size 4 6
+vehicle A a1 2 H
+vehicle B e4 2 H
+vehicle C c1 2 V
+vehicle D d3 2 V
+exit A RIGHT
+exit B LEFT

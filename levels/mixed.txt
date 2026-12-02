@@ -1,0 +1,8 @@
+# hero cars on different axes: A is horizontal, B is vertical
+size 5 6
+vehicle A a3 2 H
+vehicle B e4 2 V
+vehicle C c2 2 V
+vehicle D e2 2 H
+exit A RIGHT
+exit B UP

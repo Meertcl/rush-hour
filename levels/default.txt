@@ -1,0 +1,16 @@
+# the same board the program uses when no file is given
+size 6 12
+vehicle A a3 2 H
+vehicle B k4 2 H
+vehicle C c1 3 V
+vehicle D j4 3 V
+vehicle E e2 2 V
+vehicle F h4 2 V
+vehicle G d5 3 H
+vehicle H g2 3 H
+vehicle I a5 2 H
+vehicle J k2 2 H
+vehicle K f3 2 V
+vehicle L g3 2 V
+exit A RIGHT
+exit B LEFT
