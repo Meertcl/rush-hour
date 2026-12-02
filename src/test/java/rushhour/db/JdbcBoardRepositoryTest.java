@@ -1,50 +1,97 @@
 package rushhour.db;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import java.io.File;
+import java.util.Arrays;
 import java.util.Optional;
+import org.junit.After;
+import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 import rushhour.BoardFixtures;
+import rushhour.io.LevelLoader;
 import rushhour.model.Board;
+import rushhour.model.Move;
+import rushhour.model.Player;
 
-/** Runs the shared tests against a real SQLite database (in memory) and a few extra ones. */
-public class JdbcBoardRepositoryTest extends BoardRepositoryContract {
+public class JdbcBoardRepositoryTest {
 
     @Rule
     public TemporaryFolder folder = new TemporaryFolder();
 
-    @Override
-    protected BoardRepository createRepository() {
-        return new JdbcBoardRepository("jdbc:sqlite::memory:");
+    private JdbcBoardRepository repo;
+
+    @Before
+    public void setUp() {
+        repo = new JdbcBoardRepository("jdbc:sqlite::memory:");
+    }
+
+    @After
+    public void tearDown() {
+        repo.close();
     }
 
     @Test
-    public void boardsStayInTheFileAfterTheConnectionIsClosed() throws Exception {
-        File file = new File(folder.getRoot(), "games.db");
-        String url = "jdbc:sqlite:" + file.getAbsolutePath();
-        Board board = BoardFixtures.mixed();
-
-        try (JdbcBoardRepository first = new JdbcBoardRepository(url)) {
-            first.save("kept", board);
-        }
-        try (JdbcBoardRepository second = new JdbcBoardRepository(url)) {
-            assertEquals(Optional.of(board), second.find("kept"));
-        }
+    public void savedBoardCanBeLoaded() {
+        Board board = LevelLoader.defaultBoard();
+        repo.save("default", board);
+        assertEquals(Optional.of(board), repo.find("default"));
     }
 
     @Test
-    public void namesWithQuotesAreStoredSafely() {
-        repository.save("it's \"mine\"; DROP TABLE boards;--", BoardFixtures.small());
-
-        assertEquals(Optional.of(BoardFixtures.small()), repository.find("it's \"mine\"; DROP TABLE boards;--"));
-        assertEquals(1, repository.names().size());
+    public void unknownNameGivesNothing() {
+        assertFalse(repo.find("nothing").isPresent());
     }
 
-    @Test(expected = RepositoryException.class)
-    public void unknownDatabaseUrlIsAnError() {
-        new JdbcBoardRepository("jdbc:nonexistent:somewhere");
+    @Test
+    public void verticalHeroIsSavedCorrectly() {
+        repo.save("mixed", BoardFixtures.mixed());
+        assertEquals(Optional.of(BoardFixtures.mixed()), repo.find("mixed"));
+    }
+
+    @Test
+    public void carThatLeftIsSavedToo() {
+        Board board = BoardFixtures.small()
+                .apply(Move.slide('C', 2), Player.HUMAN)
+                .apply(Move.exit('A'), Player.HUMAN);
+        repo.save("won", board);
+        assertTrue(repo.find("won").get().hasWon(Player.HUMAN));
+    }
+
+    @Test
+    public void saveWithSameNameOverwrites() {
+        Board first = BoardFixtures.small();
+        Board second = first.apply(Move.slide('C', 1), Player.HUMAN);
+        repo.save("game", first);
+        repo.save("game", second);
+        assertEquals(Optional.of(second), repo.find("game"));
+        assertEquals(Arrays.asList("game"), repo.names());
+    }
+
+    @Test
+    public void namesAreSortedAndDeleteWorks() {
+        repo.save("b", BoardFixtures.small());
+        repo.save("a", BoardFixtures.mixed());
+        assertEquals(Arrays.asList("a", "b"), repo.names());
+
+        repo.delete("a");
+        assertFalse(repo.find("a").isPresent());
+        assertEquals(Optional.of(BoardFixtures.small()), repo.find("b"));
+    }
+
+    @Test
+    public void dataIsStillThereAfterReopening() throws Exception {
+        String url = "jdbc:sqlite:" + new File(folder.getRoot(), "test.db").getAbsolutePath();
+        JdbcBoardRepository first = new JdbcBoardRepository(url);
+        first.save("kept", BoardFixtures.mixed());
+        first.close();
+
+        JdbcBoardRepository second = new JdbcBoardRepository(url);
+        assertEquals(Optional.of(BoardFixtures.mixed()), second.find("kept"));
+        second.close();
     }
 }

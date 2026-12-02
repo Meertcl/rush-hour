@@ -7,7 +7,7 @@ import java.util.Optional;
 import java.util.TreeMap;
 import rushhour.model.Board;
 
-/** Keeps boards in memory only. Used as a fallback and in tests. */
+// used when the database does not work, and in tests
 public class InMemoryBoardRepository implements BoardRepository {
     private final Map<String, Board> boards = new TreeMap<>();
 

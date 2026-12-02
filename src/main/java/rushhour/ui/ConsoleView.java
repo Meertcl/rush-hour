@@ -9,7 +9,7 @@ import rushhour.model.Player;
 import rushhour.model.Side;
 import rushhour.model.Vehicle;
 
-/** Shows the game in the console. It listens to the game and prints what happens. */
+// listener that prints the game to the console
 public class ConsoleView implements GameListener {
     private final PrintStream out;
 

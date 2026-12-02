@@ -12,7 +12,7 @@ import rushhour.model.Board;
 import rushhour.model.Move;
 import rushhour.model.Player;
 
-/** The human player: reads commands from the console until a legal move is typed. */
+// human player, reads moves from the console
 public class ConsoleMoveStrategy implements MoveStrategy {
     private final BufferedReader in;
     private final PrintStream out;
@@ -52,7 +52,6 @@ public class ConsoleMoveStrategy implements MoveStrategy {
         }
     }
 
-    /** Returns the move if the words make a legal move, otherwise tells the player why not. */
     private Optional<Move> tryMove(Board board, Player player, String[] words) {
         Move move = parseMove(words);
         if (move == null) {
@@ -67,7 +66,7 @@ public class ConsoleMoveStrategy implements MoveStrategy {
         return Optional.empty();
     }
 
-    /** "C 2", "c -1" or "A out". Returns null if the words are not a move. */
+    // e.g. "C 2", "c -1", "A out"
     private Move parseMove(String[] words) {
         if (words.length != 2 || words[0].length() != 1) {
             return null;

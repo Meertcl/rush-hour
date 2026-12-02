@@ -5,7 +5,7 @@ import rushhour.model.Board;
 import rushhour.model.Move;
 import rushhour.model.Player;
 
-/** Observer of a {@link Game}. Override only the events you care about. */
+// observer pattern, Game calls these methods
 public interface GameListener {
 
     default void gameStarted(Board board) {
@@ -17,15 +17,14 @@ public interface GameListener {
     default void moved(Player player, Move move, Board board) {
     }
 
-    /** The player has no legal move and the turn goes to the opponent. */
+    // player could not move
     default void passed(Player player) {
     }
 
-    /** The game ended. The winner is empty if nobody could move any more. */
+    // winner is empty if it is a draw
     default void gameFinished(Optional<Player> winner, Board board) {
     }
 
-    /** A player stopped the game before the end. */
     default void gameStopped() {
     }
 }

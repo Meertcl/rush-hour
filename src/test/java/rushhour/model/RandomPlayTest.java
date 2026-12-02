@@ -10,7 +10,7 @@ import org.junit.Test;
 import rushhour.BoardFixtures;
 import rushhour.io.LevelLoader;
 
-/** Plays many random games and checks that the rules hold in every position. */
+// plays random games and checks the board after every move
 public class RandomPlayTest {
     private static final int GAMES = 100;
     private static final int MAX_MOVES = 200000;
@@ -34,12 +34,11 @@ public class RandomPlayTest {
                 Move move = legal.get(random.nextInt(legal.size()));
                 Board next = board.apply(move, turn);
 
-                // the new board has the same vehicles with the same ids
                 assertEquals(board.getVehicles().size(), next.getVehicles().size());
-                // only an exit move can win, and it always wins
+                // you can only win with an exit move
                 assertEquals(move.isExit(), next.hasWon(turn));
                 assertFalse(next.hasWon(turn.opponent()));
-                // the cells of the vehicles that are still on the board match the grid
+                // grid and vehicles must match
                 for (Vehicle v : next.getVehicles()) {
                     if (v.isOut()) {
                         continue;

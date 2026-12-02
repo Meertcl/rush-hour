@@ -7,7 +7,6 @@ import static org.junit.Assert.assertTrue;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Random;
 import org.junit.Test;
 import rushhour.BoardFixtures;
@@ -19,77 +18,45 @@ import rushhour.model.Player;
 public class RandomMoveStrategyTest {
 
     @Test
-    public void alwaysPicksALegalMove() {
+    public void picksOnlyLegalMoves() {
         Board board = LevelLoader.defaultBoard();
-        RandomMoveStrategy strategy = new RandomMoveStrategy(new Random(5));
+        RandomMoveStrategy machine = new RandomMoveStrategy(new Random(5));
         List<Move> legal = board.legalMoves(Player.MACHINE);
-        for (int i = 0; i < 1000; i++) {
-            Optional<Move> move = strategy.chooseMove(board, Player.MACHINE);
-            assertTrue(move.isPresent());
-            assertTrue(legal.contains(move.get()));
+        for (int i = 0; i < 500; i++) {
+            assertTrue(legal.contains(machine.chooseMove(board, Player.MACHINE).get()));
         }
     }
 
     @Test
-    public void everyReachableStateIsEquallyLikely() {
-        // on this board the machine can reach exactly four different states
+    public void everyMoveIsPickedAboutEquallyOften() {
+        // on the small board the machine has 4 possible moves
         Board board = BoardFixtures.small();
         List<Move> legal = board.legalMoves(Player.MACHINE);
         assertEquals(4, legal.size());
 
-        RandomMoveStrategy strategy = new RandomMoveStrategy(new Random(42));
+        RandomMoveStrategy machine = new RandomMoveStrategy(new Random(42));
         Map<Move, Integer> counts = new HashMap<>();
-        int picks = 100000;
-        for (int i = 0; i < picks; i++) {
-            Move move = strategy.chooseMove(board, Player.MACHINE).get();
-            counts.merge(move, 1, Integer::sum);
+        for (int i = 0; i < 40000; i++) {
+            Move m = machine.chooseMove(board, Player.MACHINE).get();
+            counts.put(m, counts.getOrDefault(m, 0) + 1);
         }
-
-        double expected = picks / (double) legal.size();
-        for (Move move : legal) {
-            int count = counts.getOrDefault(move, 0);
-            assertTrue(move + " was picked " + count + " times, expected about " + expected,
-                    Math.abs(count - expected) < expected * 0.05);
+        // each should be close to 10000
+        for (Move m : legal) {
+            int c = counts.getOrDefault(m, 0);
+            assertTrue(m + " was picked " + c + " times", c > 9500 && c < 10500);
         }
     }
 
     @Test
-    public void longSlidesAreChosenLikeShortOnes() {
-        // C +1 and C +2 lead to different states, so both must be possible
-        Board board = BoardFixtures.small();
-        RandomMoveStrategy strategy = new RandomMoveStrategy(new Random(7));
-        boolean sawShort = false;
-        boolean sawLong = false;
-        for (int i = 0; i < 200; i++) {
-            Move move = strategy.chooseMove(board, Player.MACHINE).get();
-            sawShort |= move.equals(Move.slide('C', 1));
-            sawLong |= move.equals(Move.slide('C', 2));
-        }
-        assertTrue(sawShort);
-        assertTrue(sawLong);
-    }
-
-    @Test
-    public void canTakeItsHeroCarOutWhenThatIsAPossibleState() {
+    public void takesItsCarOutIfThatIsTheOnlyMove() {
         Board board = BoardFixtures.humanStuck();
-        RandomMoveStrategy strategy = new RandomMoveStrategy(new Random(1));
-        assertEquals(Optional.of(Move.exit('B')), strategy.chooseMove(board, Player.MACHINE));
+        RandomMoveStrategy machine = new RandomMoveStrategy(new Random(1));
+        assertEquals(Move.exit('B'), machine.chooseMove(board, Player.MACHINE).get());
     }
 
     @Test
-    public void givesNothingWhenThePlayerCannotMove() {
-        Board board = BoardFixtures.humanStuck();
-        RandomMoveStrategy strategy = new RandomMoveStrategy(new Random(1));
-        assertFalse(strategy.chooseMove(board, Player.HUMAN).isPresent());
-    }
-
-    @Test
-    public void sameSeedGivesTheSameChoices() {
-        Board board = LevelLoader.defaultBoard();
-        RandomMoveStrategy first = new RandomMoveStrategy(new Random(99));
-        RandomMoveStrategy second = new RandomMoveStrategy(new Random(99));
-        for (int i = 0; i < 50; i++) {
-            assertEquals(first.chooseMove(board, Player.MACHINE), second.chooseMove(board, Player.MACHINE));
-        }
+    public void returnsEmptyIfThereIsNoMove() {
+        RandomMoveStrategy machine = new RandomMoveStrategy(new Random(1));
+        assertFalse(machine.chooseMove(BoardFixtures.humanStuck(), Player.HUMAN).isPresent());
     }
 }

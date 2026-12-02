@@ -6,10 +6,7 @@ import rushhour.model.Player;
 import rushhour.model.Side;
 import rushhour.model.Vehicle;
 
-/**
- * Draws a board as text. The exit of each hero car is marked on the frame
- * with &lt; &gt; ^ or v.
- */
+// prints the board, exits are shown with < > ^ v
 public final class BoardRenderer {
 
     private BoardRenderer() {
@@ -50,7 +47,6 @@ public final class BoardRenderer {
         return sb.toString();
     }
 
-    /** The top or bottom line of the frame. */
     private static String border(Board board, Side side) {
         int cols = board.getCols();
         char[] line = new char[5 + 2 * cols];

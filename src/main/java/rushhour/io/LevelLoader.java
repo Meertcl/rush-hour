@@ -10,20 +10,12 @@ import rushhour.model.Board;
 import rushhour.model.Side;
 import rushhour.model.Vehicle;
 
-/**
- * Reads a board from a text file. Example:
- * <pre>
- * # comment
- * size 6 12
- * vehicle A a3 2 H
- * exit A RIGHT
- * </pre>
- */
+// reads levels from txt files (format is in the README)
 public final class LevelLoader {
     public static final int MAX_ROWS = 99;
     public static final int MAX_COLS = 26;
 
-    /** Used when no valid level file is given. */
+    // used if there is no level file
     private static final String[] DEFAULT_LEVEL = {
         "size 6 12",
         "vehicle A a3 2 H",
@@ -53,7 +45,6 @@ public final class LevelLoader {
         return parse(Files.readAllLines(file));
     }
 
-    /** @throws IllegalArgumentException if the text is not a valid board */
     public static Board parse(List<String> lines) {
         int rows = 0;
         int cols = 0;
@@ -111,7 +102,7 @@ public final class LevelLoader {
         }
     }
 
-    /** vehicle &lt;id&gt; &lt;cell&gt; &lt;length&gt; &lt;H|V&gt; */
+    // vehicle <id> <cell> <length> <H|V>
     private static Vehicle parseVehicle(String[] p) {
         if (p[1].length() != 1 || !Character.isLetterOrDigit(p[1].charAt(0))) {
             throw new IllegalArgumentException("Vehicle id must be one letter or digit: " + p[1]);

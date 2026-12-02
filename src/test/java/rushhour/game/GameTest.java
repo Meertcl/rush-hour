@@ -10,13 +10,14 @@ import java.util.List;
 import java.util.Optional;
 import org.junit.Test;
 import rushhour.BoardFixtures;
+import rushhour.ScriptedStrategy;
 import rushhour.model.Board;
 import rushhour.model.Move;
 import rushhour.model.Player;
 
 public class GameTest {
 
-    /** Writes down what happens in the game. */
+    // remembers the events so the test can check them
     private static class Recorder implements GameListener {
         final List<String> events = new ArrayList<>();
 

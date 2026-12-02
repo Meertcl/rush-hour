@@ -17,12 +17,10 @@ import rushhour.model.Board;
 import rushhour.ui.ConsoleMoveStrategy;
 import rushhour.ui.ConsoleView;
 
-/**
- * Usage:
- *   (no arguments)       play the default board
- *   &lt;file&gt;              play a board from a level file
- *   --load &lt;name&gt;       play a board saved in the database
- */
+// how to start:
+//   no arguments -> default board
+//   <file> -> board from a level file
+//   --load <name> -> board saved in the database
 public class Main {
     private static final String DATABASE_URL = "jdbc:sqlite:rushhour.db";
 

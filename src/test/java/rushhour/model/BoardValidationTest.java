@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.junit.Test;
 
-/** A board that breaks the rules cannot be created. */
+// A board that breaks the rules cannot be created.
 public class BoardValidationTest {
 
     private static Board board(int rows, int cols, Side humanExit, Side machineExit, Vehicle... vehicles) {

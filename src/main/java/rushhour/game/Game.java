@@ -9,7 +9,7 @@ import rushhour.model.Board;
 import rushhour.model.Move;
 import rushhour.model.Player;
 
-/** Turn order, the current board and the winner. The human player moves first. */
+// keeps track of whose turn it is and who won. human starts
 public class Game {
     private Board board;
     private Player current = Player.HUMAN;
@@ -44,7 +44,6 @@ public class Game {
         return Optional.ofNullable(winner);
     }
 
-    /** Plays turn after turn until the game is over. */
     public void play() {
         for (GameListener l : listeners) {
             l.gameStarted(board);
@@ -54,7 +53,6 @@ public class Game {
         }
     }
 
-    /** Plays one turn of the current player. */
     public void playTurn() {
         if (over) {
             throw new IllegalStateException("The game is already over");

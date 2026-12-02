@@ -8,10 +8,7 @@ import rushhour.model.Move;
 import rushhour.model.Player;
 import rushhour.model.Successor;
 
-/**
- * The machine opponent: it generates every board reachable in one turn and picks
- * one of them with uniform probability.
- */
+// machine player: makes all possible next boards and picks one randomly
 public class RandomMoveStrategy implements MoveStrategy {
     private final Random random;
 

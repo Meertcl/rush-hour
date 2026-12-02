@@ -2,7 +2,6 @@ package rushhour.model;
 
 import java.util.Objects;
 
-/** A vehicle with a fixed direction. Objects of this class never change. */
 public final class Vehicle {
     private final char id;
     private final int row;          // top-left cell, 0-based
@@ -48,7 +47,6 @@ public final class Vehicle {
         return out;
     }
 
-    /** Positive distance = right / down, negative = left / up. */
     public Vehicle moved(int distance) {
         if (horizontal) {
             return new Vehicle(id, row, col + distance, length, true, out);
@@ -60,7 +58,6 @@ public final class Vehicle {
         return new Vehicle(id, row, col, length, horizontal, true);
     }
 
-    /** Row of the i-th cell of the vehicle (i = 0 .. length - 1). */
     public int cellRow(int i) {
         return horizontal ? row : row + i;
     }

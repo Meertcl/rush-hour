@@ -2,7 +2,6 @@ package rushhour.model;
 
 import java.util.Objects;
 
-/** One move: slide a vehicle, or take a hero car off the board. */
 public final class Move {
     private final char vehicleId;
     private final int distance;     // positive = right / down, negative = left / up

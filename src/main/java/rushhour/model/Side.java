@@ -1,6 +1,5 @@
 package rushhour.model;
 
-/** A side of the board, used for the exit of a hero car. */
 public enum Side {
     LEFT, RIGHT, UP, DOWN;
 
@@ -8,7 +7,7 @@ public enum Side {
         return this == LEFT || this == RIGHT;
     }
 
-    /** +1 means towards higher column / row numbers, -1 towards lower ones. */
+    // 1 = right/down, -1 = left/up
     public int step() {
         return (this == RIGHT || this == DOWN) ? 1 : -1;
     }

@@ -4,7 +4,7 @@ import java.util.Arrays;
 import rushhour.io.LevelLoader;
 import rushhour.model.Board;
 
-/** Small boards used by many tests. */
+// boards used in the tests
 public final class BoardFixtures {
 
     private BoardFixtures() {
@@ -14,15 +14,11 @@ public final class BoardFixtures {
         return LevelLoader.parse(Arrays.asList(lines));
     }
 
-    /**
-     * <pre>
-     *     a b c d e f
-     *  1  A A C . . .   exit of A: right
-     *  2  . . C . . .
-     *  3  . . . D . .
-     *  4  . . . D B B   exit of B: left
-     * </pre>
-     */
+    //     a b c d e f
+    //  1  A A C . . .   exit of A: right
+    //  2  . . C . . .
+    //  3  . . . D . .
+    //  4  . . . D B B   exit of B: left
     public static Board small() {
         return from(
                 "size 4 6",
@@ -34,7 +30,7 @@ public final class BoardFixtures {
                 "exit B LEFT");
     }
 
-    /** A is horizontal, B is vertical and leaves through the top. */
+    // B is vertical and exits at the top
     public static Board mixed() {
         return from(
                 "size 5 6",
@@ -46,7 +42,7 @@ public final class BoardFixtures {
                 "exit B UP");
     }
 
-    /** Nothing can slide. The human cannot leave, but the machine can. */
+    // human cannot move, machine can exit
     public static Board humanStuck() {
         return from(
                 "size 2 4",
@@ -58,7 +54,7 @@ public final class BoardFixtures {
                 "exit B LEFT");
     }
 
-    /** Nothing can slide and neither hero car can leave. */
+    // nobody can move
     public static Board bothStuck() {
         return from(
                 "size 2 4",

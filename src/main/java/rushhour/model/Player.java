@@ -1,6 +1,5 @@
 package rushhour.model;
 
-/** The two players. Each one owns a hero car. */
 public enum Player {
     HUMAN('A'),
     MACHINE('B');

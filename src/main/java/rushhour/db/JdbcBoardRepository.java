@@ -14,10 +14,7 @@ import rushhour.model.Player;
 import rushhour.model.Side;
 import rushhour.model.Vehicle;
 
-/**
- * Saves boards in a relational database through JDBC. Two tables: one row per board
- * and one row per vehicle of that board.
- */
+// SQLite version. tables: boards (one row per board) and vehicles (one row per vehicle)
 public class JdbcBoardRepository implements BoardRepository {
     private static final String CREATE_BOARDS =
             "CREATE TABLE IF NOT EXISTS boards ("
@@ -40,7 +37,7 @@ public class JdbcBoardRepository implements BoardRepository {
 
     private final Connection connection;
 
-    /** @param url a JDBC url, for example jdbc:sqlite:rushhour.db */
+    // url is like jdbc:sqlite:rushhour.db
     public JdbcBoardRepository(String url) {
         try {
             connection = DriverManager.getConnection(url);

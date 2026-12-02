@@ -10,10 +10,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-/**
- * The game state: a rows x cols grid with vehicles on it. A board never changes;
- * {@link #apply} gives back a new board.
- */
+// the board is never changed, apply() makes a new one
 public final class Board {
     public static final char EMPTY = '.';
 
@@ -115,7 +112,6 @@ public final class Board {
         return exits.get(player);
     }
 
-    /** The id of the vehicle on this cell, or {@link #EMPTY}. */
     public char cellAt(int row, int col) {
         return grid[row][col];
     }
@@ -124,7 +120,7 @@ public final class Board {
         return heroOf(player).isOut();
     }
 
-    /** Number of free cells right behind (step = -1) or in front of (step = 1) the vehicle. */
+    // how many empty cells are behind (step -1) or in front (step 1)
     private int freeCells(Vehicle v, int step) {
         int r = v.getRow();
         int c = v.getCol();
@@ -145,7 +141,7 @@ public final class Board {
         return count;
     }
 
-    /** Number of cells between the vehicle and the edge of the board in that direction. */
+    // distance to the edge
     private int cellsToEdge(Vehicle v, int step) {
         if (v.isHorizontal()) {
             return step > 0 ? cols - (v.getCol() + v.getLength()) : v.getCol();
@@ -153,11 +149,7 @@ public final class Board {
         return step > 0 ? rows - (v.getRow() + v.getLength()) : v.getRow();
     }
 
-    /**
-     * All moves the player may make. Any vehicle can be slid along its axis over any number
-     * of free cells, but only the player's own hero car can leave the board, and only
-     * through its own exit.
-     */
+    // every vehicle can be moved by anyone, but only your own car can exit
     public List<Move> legalMoves(Player player) {
         List<Move> moves = new ArrayList<>();
         for (Vehicle v : vehicles) {
@@ -186,7 +178,6 @@ public final class Board {
         return legalMoves(player).contains(move);
     }
 
-    /** Plays the move and returns the new board. This board stays as it is. */
     public Board apply(Move move, Player player) {
         if (!isLegal(move, player)) {
             throw new IllegalArgumentException("Illegal move: " + move);
@@ -194,7 +185,7 @@ public final class Board {
         return slide(move);
     }
 
-    /** Every board the player can reach in one turn, one for each legal move. */
+    // all boards reachable in one turn
     public List<Successor> successors(Player player) {
         List<Successor> result = new ArrayList<>();
         for (Move move : legalMoves(player)) {
