@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.io.PrintStream;
 import java.io.UncheckedIOException;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 import rushhour.db.BoardRepository;
 import rushhour.game.MoveStrategy;
@@ -32,8 +33,9 @@ public class ConsoleMoveStrategy implements MoveStrategy {
             if (line == null) {
                 return Optional.empty();
             }
-            String[] words = line.trim().split("\\s+");
-            String command = words[0].toLowerCase();
+            // \u00A0 is the space you get with Option + Space on a Mac
+            String[] words = line.replace('\u00A0', ' ').trim().split("\\s+");
+            String command = words[0].toLowerCase(Locale.ROOT);
 
             if (command.equals("quit")) {
                 return Optional.empty();
@@ -72,7 +74,7 @@ public class ConsoleMoveStrategy implements MoveStrategy {
             return null;
         }
         char id = Character.toUpperCase(words[0].charAt(0));
-        String what = words[1].toLowerCase();
+        String what = words[1].toLowerCase(Locale.ROOT);
         if (what.equals("out") || what.equals("exit")) {
             return Move.exit(id);
         }

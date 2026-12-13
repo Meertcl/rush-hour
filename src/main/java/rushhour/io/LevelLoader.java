@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import rushhour.model.Board;
 import rushhour.model.Side;
 import rushhour.model.Vehicle;
@@ -63,7 +64,7 @@ public final class LevelLoader {
                 continue;
             }
             String[] p = line.split("\\s+");
-            String key = p[0].toLowerCase();
+            String key = p[0].toLowerCase(Locale.ROOT);
 
             if (key.equals("size") && p.length == 3) {
                 rows = parseNumber(p[1]);

@@ -8,6 +8,7 @@ import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.io.StringReader;
+import java.util.Locale;
 import java.util.Optional;
 import org.junit.Before;
 import org.junit.Test;
@@ -71,6 +72,25 @@ public class ConsoleMoveStrategyTest {
         assertTrue(out.contains("I did not understand that."));
         assertTrue(out.contains("There is no vehicle Z."));
         assertTrue(out.contains("That move is not possible."));
+    }
+
+    @Test
+    public void acceptsTheMacNonBreakingSpace() {
+        board = board.apply(Move.slide('C', 2), Player.HUMAN);
+        assertEquals(Optional.of(Move.exit('A')), ask("A\u00A0out\n"));
+    }
+
+    @Test
+    public void worksWithTurkishLocale() {
+        Locale old = Locale.getDefault();
+        Locale.setDefault(new Locale("tr", "TR"));
+        try {
+            board = board.apply(Move.slide('C', 2), Player.HUMAN);
+            assertEquals(Optional.of(Move.exit('A')), ask("A EXIT\n"));
+            assertFalse(ask("QUIT\n").isPresent());
+        } finally {
+            Locale.setDefault(old);
+        }
     }
 
     @Test

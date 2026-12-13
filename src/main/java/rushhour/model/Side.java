@@ -1,5 +1,7 @@
 package rushhour.model;
 
+import java.util.Locale;
+
 public enum Side {
     LEFT, RIGHT, UP, DOWN;
 
@@ -14,7 +16,7 @@ public enum Side {
 
     public static Side parse(String text) {
         try {
-            return valueOf(text.trim().toUpperCase());
+            return valueOf(text.trim().toUpperCase(Locale.ROOT));
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException("Unknown exit side: " + text);
         }
@@ -22,6 +24,6 @@ public enum Side {
 
     @Override
     public String toString() {
-        return name().toLowerCase();
+        return name().toLowerCase(Locale.ROOT);
     }
 }
